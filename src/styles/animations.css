@@ -1,0 +1,23 @@
+/* Slide-up animation for service cards */
+.slide-up-animation {
+  opacity: 0;
+  transform: translateY(80px);
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.slide-up-animation.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Card hover effects */
+.card-hover {
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px -4px rgba(0, 206, 201, 0.2);
+}
+
+.card-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 40px rgba(0, 206, 201, 0.3);
+}
+ 
