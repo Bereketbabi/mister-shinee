@@ -105,7 +105,7 @@ async function prerender() {
     const outPath =
       routeMeta.route === '/'
         ? path.join(distDir, 'index.html')
-        : path.join(distDir, routeMeta.route.slice(1), 'index.html');
+        : path.join(distDir, `${routeMeta.route.slice(1)}.html`);
 
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
     fs.writeFileSync(outPath, pageHtml, 'utf-8');
