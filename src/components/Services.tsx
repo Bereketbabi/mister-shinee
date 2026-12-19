@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
 import basicCleaningVideo from '../assets/services/Basic External Cleaning.mp4';
@@ -152,8 +152,9 @@ const CustomServicesModal = ({ isOpen, onClose }: CustomServicesModalProps) => {
 
     const handleVideoMouseEnter = (index: number) => {
         setHoveringVideo(index);
-        if (videoRefs.current[index] && videoRefs.current[index]?.readyState >= 3) {
-            videoRefs.current[index]!.playbackRate = 1.5;
+        const video = videoRefs.current[index];
+        if (video && video.readyState >= 3) {
+            video.playbackRate = 1.5;
         }
     };
 
@@ -438,7 +439,7 @@ const ServiceCard = ({ service, index }: { service: typeof services[0], index: n
 
     return (
         <>
-            <div ref={cardRef} className={`grid md:grid-cols-2 gap-12 md:gap-16 items-center transition-opacity duration-1000 ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
+            <div ref={cardRef} className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
                 {/* Media Column (Image or Video) */}
                 <motion.div
                     className={`relative rounded-3xl overflow-hidden shadow-2xl shadow-teal-900/20 ${isEven ? 'md:order-1' : 'md:order-2'}`}

@@ -1,57 +1,56 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="manifest" href="/site.webmanifest">
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mister Shine - Car Detailing & Car Wash in Addis Ababa, Ethiopia</title>
-    
+    <title>Mister Shine - Car Detailing &amp; Car Wash in Addis Ababa, Ethiopia</title>
+
     <!-- SEO Meta Tags -->
-    <meta name="description" content="Mister Shine offers expert car detailing and auto cleaning services in Addis Ababa, Ethiopia. We specialize in premium interior/exterior detailing, paint correction, and ceramic coatings. Your trusted choice for a professional car wash in Ethiopia.">
-    <meta name="keywords" content="mister shine, car wash ethiopia, auto detailing addis ababa, car detailing ethiopia, ceramic coating ethiopia, paint correction addis ababa, car cleaning ethiopia, vehicle protection, professional car wash">
-    <meta name="author" content="Mister Shine Detailing">
-    <link rel="canonical" href="https://www.mistershinedetailing.com" />
+    <meta name="description" content="Mister Shine offers expert door-to-door car detailing and auto cleaning services in Addis Ababa, Ethiopia. Basic &amp; Advanced external cleaning, corporate fleet care, weekly/monthly packages, and custom exterior services." />
+    <meta name="keywords" content="mister shine, car wash ethiopia, auto detailing addis ababa, car detailing ethiopia, door to door car wash addis ababa, paint protection addis ababa, headlight restoration ethiopia, car cleaning ethiopia" />
+    <meta name="author" content="Mister Shine Detailing" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://mister-shinee.vercel.app/" />
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.mistershinedetailing.com/">
-    <meta property="og:title" content="Mister Shine - Car Detailing & Car Wash in Addis Ababa, Ethiopia">
-    <meta property="og:description" content="Expert car detailing and auto cleaning services in Addis Ababa. We specialize in interior/exterior detailing, paint correction, and ceramic coatings.">
-    <meta property="og:image" content="https://www.mistershinedetailing.com/logo.png"> <!-- Replace with a URL to your logo -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mister-shinee.vercel.app/" />
+    <meta property="og:title" content="Mister Shine - Car Detailing &amp; Car Wash in Addis Ababa, Ethiopia" />
+    <meta property="og:description" content="A door to door car cleaning company in Addis Ababa, Ethiopia. Drive clean, drive confident." />
+    <meta property="og:image" content="https://mister-shinee.vercel.app/logo1.png" />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://www.mistershinedetailing.com/">
-    <meta property="twitter:title" content="Mister Shine - Car Detailing & Car Wash in Addis Ababa, Ethiopia">
-    <meta property="twitter:description" content="Expert car detailing and auto cleaning services in Addis Ababa. We specialize in interior/exterior detailing, paint correction, and ceramic coatings.">
-    <meta property="twitter:image" content="https://www.mistershinedetailing.com/twitter-image.jpg">
-
-    <!-- Preload critical assets -->
-    <link rel="preload" as="video" href="/src/assets/services/Basic External Cleaning.mp4" type="video/mp4">
-    <link rel="preload" as="video" href="/src/assets/services/Advanced External Cleaning.mp4" type="video/mp4">
-    <link rel="preload" as="video" href="/src/assets/services/Corporate Level.mp4" type="video/mp4">
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://mister-shinee.vercel.app/" />
+    <meta name="twitter:title" content="Mister Shine - Car Detailing &amp; Car Wash in Addis Ababa, Ethiopia" />
+    <meta name="twitter:description" content="A door to door car cleaning company in Addis Ababa, Ethiopia. Drive clean, drive confident." />
+    <meta name="twitter:image" content="https://mister-shinee.vercel.app/logo1.png" />
 
     <!-- Favicon -->
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
-    
+
     <!-- JSON-LD for SEO Schema -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "AutoWash",
       "name": "Mister Shine Detailing",
-      "image": "https://www.mistershinedetailing.com/logo.png",
-      "@id": "https://www.mistershinedetailing.com",
-      "url": "https://www.mistershinedetailing.com",
-      "telephone": "0972517373",
-      "description": "Professional car detailing, ceramic coating, and car wash services in Addis Ababa, Ethiopia.",
+      "image": "https://mister-shinee.vercel.app/logo1.png",
+      "@id": "https://mister-shinee.vercel.app/#business",
+      "url": "https://mister-shinee.vercel.app/",
+      "telephone": "+251972517373",
+      "description": "Door-to-door car detailing, exterior cleaning, paint protection, headlight restoration, and corporate fleet car wash services in Addis Ababa, Ethiopia.",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "",
         "addressLocality": "Addis Ababa",
         "addressCountry": "ET"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Addis Ababa"
       },
       "openingHoursSpecification": {
         "@type": "OpeningHoursSpecification",
@@ -64,14 +63,17 @@
           "Saturday",
           "Sunday"
         ],
-        "opens": "00:00",
+        "opens": "08:00",
         "closes": "23:59"
-      }
+      },
+      "sameAs": [
+        "https://www.tiktok.com/@mr_shine_carwash"
+      ]
     }
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--ssr-outlet--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
-</html> 
+</html>

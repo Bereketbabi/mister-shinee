@@ -1,13 +1,10 @@
-import React, { useRef } from 'react';
+import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { ThumbsUp, Clock, ClipboardCheck, Target, ArrowUpRight } from 'lucide-react';
 
 // Import images and video
 import founderImage from '../assets/about/founder.jpg';
 import facilityVideo from '../assets/about/facility-video.mp4';
-import aboutImage1 from '../assets/about/about-image-1.jpg';
-import aboutImage2 from '../assets/about/about-image-2.jpg';
-import aboutImage3 from '../assets/about/about-image-3.jpg';
 
 const featureCards = [
   {

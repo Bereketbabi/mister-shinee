@@ -1,8 +1,9 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Link } from 'react-scroll';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { scroller } from 'react-scroll';
 import { Phone, X } from 'lucide-react';
-import logo from '../assets/logo.png'; // Import the logo
+import logo from '../assets/logo.png';
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -11,39 +12,39 @@ interface MobileMenuProps {
 
 const menuVariants = {
   hidden: { opacity: 0, y: "-100%" },
-  visible: { 
-    opacity: 1, 
+  visible: {
+    opacity: 1,
     y: "0%",
-    transition: { 
+    transition: {
       duration: 0.4,
-      ease: [0.4, 0, 0.2, 1],
+      ease: [0.4, 0, 0.2, 1] as const,
       when: "beforeChildren",
       staggerChildren: 0.1
     }
   },
-  exit: { 
-    opacity: 0, 
+  exit: {
+    opacity: 0,
     y: "-100%",
     transition: {
       duration: 0.3,
-      ease: [0.4, 0, 0.2, 1]
+      ease: [0.4, 0, 0.2, 1] as const
     }
   }
 };
 
 const itemVariants = {
   hidden: { y: 20, opacity: 0 },
-  visible: { y: 0, opacity: 1, transition: { type: 'spring', stiffness: 100 } },
+  visible: { y: 0, opacity: 1, transition: { type: 'spring' as const, stiffness: 100 } },
 };
 
 const xVariants = {
   hidden: { rotate: -180, opacity: 0, scale: 0 },
-  visible: { 
-    rotate: 0, 
-    opacity: 1, 
+  visible: {
+    rotate: 0,
+    opacity: 1,
     scale: 1,
     transition: {
-      type: 'spring',
+      type: 'spring' as const,
       stiffness: 260,
       damping: 20,
       delay: 0.2,
@@ -57,9 +58,35 @@ const xVariants = {
       duration: 0.2
     }
   }
-}
+};
+
+const mobileNavItems = [
+  { label: 'Home', to: '/', sectionId: 'home', offset: 0 },
+  { label: 'Services', to: '/services', sectionId: 'services', offset: -80 },
+  { label: 'About Us', to: '/about', sectionId: 'about', offset: -80 },
+  { label: 'Contact Us', to: '/contact', sectionId: 'contact', offset: 0 },
+];
 
 export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, setIsOpen }) => {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    to: string,
+    sectionId: string,
+    offset: number
+  ) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    setIsOpen(false);
+    if (location.pathname === '/') {
+      scroller.scrollTo(sectionId, { smooth: true, duration: 500, offset });
+    } else {
+      navigate(to);
+    }
+  };
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -84,22 +111,21 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, setIsOpen }) => 
               <X size={32} />
             </motion.button>
           </div>
-          
+
           <div className="container mx-auto px-4 h-full">
-            <nav className="flex flex-col items-center justify-center h-full">
+            <nav aria-label="Mobile Navigation" className="flex flex-col items-center justify-center h-full">
               <motion.ul className="flex flex-col items-center space-y-8 text-2xl">
-                <motion.li variants={itemVariants}>
-                  <Link onClick={() => setIsOpen(false)} to="home" smooth={true} duration={500} className="text-gray-200 hover:text-teal-400 transition-colors">Home</Link>
-                </motion.li>
-                <motion.li variants={itemVariants}>
-                  <Link onClick={() => setIsOpen(false)} to="services" smooth={true} duration={500} offset={-80} className="text-gray-200 hover:text-teal-400 transition-colors">Services</Link>
-                </motion.li>
-                <motion.li variants={itemVariants}>
-                  <Link onClick={() => setIsOpen(false)} to="about" smooth={true} duration={500} offset={-80} className="text-gray-200 hover:text-teal-400 transition-colors">About Us</Link>
-                </motion.li>
-                <motion.li variants={itemVariants}>
-                  <Link onClick={() => setIsOpen(false)} to="contact" smooth={true} duration={500} className="text-gray-200 hover:text-teal-400 transition-colors">Contact Us</Link>
-                </motion.li>
+                {mobileNavItems.map((item) => (
+                  <motion.li key={item.to} variants={itemVariants}>
+                    <a
+                      href={item.to}
+                      onClick={(e) => handleNavClick(e, item.to, item.sectionId, item.offset)}
+                      className="text-gray-200 hover:text-teal-400 transition-colors"
+                    >
+                      {item.label}
+                    </a>
+                  </motion.li>
+                ))}
                 <motion.li variants={itemVariants} className="pt-8">
                   <a href="tel:0972517373" className="flex items-center space-x-3 text-teal-400 font-semibold">
                     <Phone className="w-6 h-6" />
@@ -113,4 +139,4 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, setIsOpen }) => 
       )}
     </AnimatePresence>
   );
-}; 
+};

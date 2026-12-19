@@ -90,6 +90,7 @@ public/build/
 
 # Vite
 dist
+dist-ssr
 .vite/
 .vercel/
 

@@ -1,10 +1,10 @@
 import React from 'react';
 import { FaPhone, FaTiktok } from 'react-icons/fa';
-import { BsFillCalendar2WeekFill, BsFillCalendar2DateFill, BsFillCalendar2XFill } from 'react-icons/bs';
+import { BsFillCalendar2WeekFill } from 'react-icons/bs';
 
 const ContactUs: React.FC = () => {
   return (
-    <div id="contact" className="py-24 bg-transparent text-white">
+    <section id="contact" className="py-24 bg-transparent text-white">
       <div className="container mx-auto px-4">
         <h2 className="text-5xl font-extrabold text-center mb-16 text-white drop-shadow-lg">Get In Touch</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -34,7 +34,7 @@ const ContactUs: React.FC = () => {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
