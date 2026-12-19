@@ -1,5 +1,6 @@
-import { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ThumbsUp, Clock, ClipboardCheck, Target, ArrowUpRight } from 'lucide-react';
 
 // Import images and video
@@ -30,55 +31,93 @@ const featureCards = [
 ];
 
 const AboutUs = () => {
-  const sectionRef = useRef(null);
-  const isInView = useInView(sectionRef, { once: true, amount: 0.1 });
+  const sectionRef = useRef<HTMLElement>(null);
+  const cardsRef = useRef<HTMLDivElement>(null);
+  const mediaRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+    const ctx = gsap.context(() => {
+      if (cardsRef.current) {
+        gsap.fromTo(
+          cardsRef.current.children,
+          { y: 28, opacity: 0.25 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            stagger: 0.1,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: cardsRef.current,
+              start: 'top 82%',
+              once: true,
+            },
+          }
+        );
+      }
+
+      if (mediaRef.current) {
+        gsap.fromTo(
+          mediaRef.current.children,
+          { y: 32, scale: 0.97 },
+          {
+            y: 0,
+            scale: 1,
+            duration: 0.75,
+            stagger: 0.18,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: mediaRef.current,
+              start: 'top 82%',
+              once: true,
+            },
+          }
+        );
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <section id="about" className="py-24 bg-black" ref={sectionRef}>
+    <section id="about" className="relative py-24 bg-black/85 backdrop-blur-sm" ref={sectionRef}>
       <div className="container mx-auto px-4">
         {/* Top Section */}
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-        >
+        <div className="text-center mb-16">
           <h2 className="text-5xl md:text-6xl font-bungee text-gray-100 mb-4 uppercase tracking-wider">
             About <span className="text-teal-400">Us</span>
           </h2>
           <p className="text-lg text-gray-400 font-sans max-w-3xl mx-auto">
             Founded in 2024, Mister Shine is dedicated to providing the highest quality car cleaning services in Addis Ababa, setting a new standard for excellence in automotive care.
           </p>
-        </motion.div>
+        </div>
 
         {/* Feature Cards Section */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-24">
+        <div ref={cardsRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-24">
           {featureCards.map((card, index) => (
-            <motion.div
+            <div
               key={index}
-              className="bg-gray-900/50 p-6 rounded-2xl border border-gray-800 flex items-center space-x-4 transition-all duration-300 hover:border-teal-500/50 hover:bg-gray-900 hover:-translate-y-1"
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
+              data-cursor="polish"
+              className="group relative overflow-hidden bg-gray-900/60 p-6 rounded-2xl border border-gray-800 flex items-center space-x-4 transition-all duration-300 hover:border-teal-400/60 hover:bg-gray-900 hover:-translate-y-1.5 hover:shadow-[0_0_28px_rgba(0,224,207,0.16)]"
             >
+              <div className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-teal-400/10 to-transparent" />
               <div>{card.icon}</div>
               <div>
                 <h3 className="text-lg font-bold text-white">{card.title}</h3>
                 <p className="text-sm text-gray-400">{card.description}</p>
               </div>
-              <ArrowUpRight className="w-5 h-5 text-gray-600 ml-auto" />
-            </motion.div>
+              <ArrowUpRight className="w-5 h-5 text-gray-600 group-hover:text-teal-400 transition-colors ml-auto" />
+            </div>
           ))}
         </div>
-        
+
         {/* Mission and Vision Section */}
         <div className="grid md:grid-cols-2 gap-16 items-center">
-          <motion.div 
-            className="space-y-12"
-            initial={{ opacity: 0, x: -30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.5 }}
-          >
+          <div className="space-y-12">
             <div>
               <h3 className="text-4xl font-bungee text-teal-400 mb-4">OUR VISION</h3>
               <p className="text-gray-300 text-lg leading-relaxed">
@@ -93,29 +132,21 @@ const AboutUs = () => {
               </p>
               <ArrowUpRight className="w-12 h-12 text-teal-400/50 mt-4" />
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div 
-            className="space-y-8"
-            initial={{ opacity: 0, x: 30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.7 }}
-          >
-            <div className="relative overflow-hidden rounded-2xl border-2 border-teal-500/30 group">
-              <img src={founderImage} alt="Founder of Mister Shine, a premier car detailing service in Addis Ababa, Ethiopia" className="w-full h-[300px] object-cover transition-transform duration-300 group-hover:scale-105" />
+          <div ref={mediaRef} className="space-y-8">
+            <div data-cursor="polish" className="relative overflow-hidden rounded-2xl border-2 border-teal-500/30 hover:border-teal-400/70 transition-colors group shadow-[0_0_30px_rgba(0,224,207,0.1)]">
+              <img src={founderImage} alt="Founder of Mister Shine, a premier car detailing service in Addis Ababa, Ethiopia" className="w-full h-[300px] object-cover transition-transform duration-500 group-hover:scale-105" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-              <div className="absolute bottom-0 left-0 p-6">
-              
-              </div>
             </div>
-            <div className="relative overflow-hidden rounded-2xl border-2 border-teal-500/30 group">
+            <div data-cursor="polish" className="relative overflow-hidden rounded-2xl border-2 border-teal-500/30 hover:border-teal-400/70 transition-colors group shadow-[0_0_30px_rgba(0,224,207,0.1)]">
               <video
                 src={facilityVideo}
                 autoPlay
                 loop
                 muted
                 playsInline
-                className="w-full h-[300px] object-cover transition-transform duration-300 group-hover:scale-105"
+                className="w-full h-[300px] object-cover transition-transform duration-500 group-hover:scale-105"
               >
                 Your browser does not support the video tag.
               </video>
@@ -125,11 +156,11 @@ const AboutUs = () => {
                 <p className="text-teal-400">State-of-the-art equipment for car wash in Addis Ababa</p>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
   );
 };
 
-export default AboutUs; 
+export default AboutUs;

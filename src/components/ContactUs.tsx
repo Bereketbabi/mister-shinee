@@ -1,15 +1,50 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { FaPhone, FaTiktok } from 'react-icons/fa';
 import { BsFillCalendar2WeekFill } from 'react-icons/bs';
 
 const ContactUs: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const cardsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+    const ctx = gsap.context(() => {
+      if (cardsRef.current) {
+        gsap.fromTo(
+          cardsRef.current.children,
+          { y: 28, opacity: 0.3 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.7,
+            stagger: 0.16,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: cardsRef.current,
+              start: 'top 84%',
+              once: true,
+            },
+          }
+        );
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section id="contact" className="py-24 bg-transparent text-white">
+    <section ref={sectionRef} id="contact" className="relative py-24 bg-transparent text-white">
       <div className="container mx-auto px-4">
         <h2 className="text-5xl font-extrabold text-center mb-16 text-white drop-shadow-lg">Get In Touch</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          
-          <div className="bg-black bg-opacity-40 backdrop-blur-sm border border-cyan-400/30 rounded-2xl p-8 transform hover:scale-105 transition-transform duration-300">
+        <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+          <div data-cursor="polish" className="group relative overflow-hidden bg-black bg-opacity-40 backdrop-blur-sm border border-cyan-400/30 hover:border-cyan-300/70 rounded-2xl p-8 transform hover:scale-[1.03] transition-all duration-300 shadow-[0_0_24px_rgba(0,224,207,0.08)]">
+            <div className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-cyan-400/10 to-transparent" />
             <h3 className="text-3xl font-bold mb-6 text-cyan-300">Contact Details</h3>
             <div className="space-y-6">
               <div className="flex items-center space-x-4">
@@ -23,7 +58,8 @@ const ContactUs: React.FC = () => {
             </div>
           </div>
 
-          <div className="bg-black bg-opacity-40 backdrop-blur-sm border border-purple-400/30 rounded-2xl p-8 transform hover:scale-105 transition-transform duration-300">
+          <div data-cursor="polish" className="group relative overflow-hidden bg-black bg-opacity-40 backdrop-blur-sm border border-purple-400/30 hover:border-purple-300/70 rounded-2xl p-8 transform hover:scale-[1.03] transition-all duration-300 shadow-[0_0_24px_rgba(168,85,247,0.08)]">
+            <div className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-purple-400/10 to-transparent" />
             <h3 className="text-3xl font-bold mb-6 text-purple-300">Working Hours</h3>
             <ul className="space-y-4 text-xl">
               <li className="flex items-center justify-between">
@@ -38,4 +74,4 @@ const ContactUs: React.FC = () => {
   );
 };
 
-export default ContactUs; 
+export default ContactUs;

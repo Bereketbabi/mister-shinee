@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
 import basicCleaningVideo from '../assets/services/Basic External Cleaning.mp4';
@@ -442,13 +444,17 @@ const ServiceCard = ({ service, index }: { service: typeof services[0], index: n
             <div ref={cardRef} className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
                 {/* Media Column (Image or Video) */}
                 <motion.div
-                    className={`relative rounded-3xl overflow-hidden shadow-2xl shadow-teal-900/20 ${isEven ? 'md:order-1' : 'md:order-2'}`}
-                    initial={{ x: isEven ? -100 : 100, opacity: 0 }}
-                    animate={isVisible ? { x: 0, opacity: 1 } : {}}
-                    transition={{ duration: 0.8, ease: "easeOut" }}
+                    data-cursor="polish"
+                    className={`group relative rounded-3xl overflow-hidden shadow-2xl shadow-teal-900/20 border border-teal-500/15 hover:border-teal-400/50 transition-colors duration-300 ${isEven ? 'md:order-1' : 'md:order-2'}`}
+                    initial={{ x: isEven ? -60 : 60, opacity: 1 }}
+                    whileInView={{ x: 0, opacity: 1 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.75, ease: "easeOut" }}
                     onMouseEnter={handleMouseEnter}
                     onMouseLeave={handleMouseLeave}
                 >
+                    {/* Rotary-polish sheen sweep on hover */}
+                    <div className="pointer-events-none absolute inset-0 z-20 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out bg-gradient-to-r from-transparent via-teal-300/20 to-transparent skew-x-[-18deg]" />
                     {service.mediaType === "video" ? (
                         <>
                             {!videoLoaded && isVisible && (
@@ -495,9 +501,10 @@ const ServiceCard = ({ service, index }: { service: typeof services[0], index: n
                 {/* Text Column */}
                 <motion.div
                     className={`flex flex-col ${isEven ? 'md:order-2' : 'md:order-1'}`}
-                    initial={{ x: isEven ? 100 : -100, opacity: 0 }}
-                    animate={isVisible ? { x: 0, opacity: 1 } : {}}
-                    transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
+                    initial={{ x: isEven ? 60 : -60, opacity: 1 }}
+                    whileInView={{ x: 0, opacity: 1 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.75, ease: "easeOut", delay: 0.12 }}
                 >
                     <h3 className="text-3xl font-bungee text-teal-400 mb-3">{service.title}</h3>
                     <p className="text-gray-400 mb-6">{service.description}</p>
@@ -534,14 +541,54 @@ const ServiceCard = ({ service, index }: { service: typeof services[0], index: n
 };
 
 const Services = () => {
-    const sectionRef = useRef(null);
+    const sectionRef = useRef<HTMLElement>(null);
+    const lineRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        if (typeof window === 'undefined') return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        gsap.registerPlugin(ScrollTrigger);
+        const ctx = gsap.context(() => {
+            if (lineRef.current && sectionRef.current) {
+                gsap.fromTo(
+                    lineRef.current,
+                    { scaleY: 0 },
+                    {
+                        scaleY: 1,
+                        ease: 'none',
+                        transformOrigin: 'top center',
+                        scrollTrigger: {
+                            trigger: sectionRef.current,
+                            start: 'top 65%',
+                            end: 'bottom 80%',
+                            scrub: 0.6,
+                        },
+                    }
+                );
+            }
+        }, sectionRef);
+
+        return () => ctx.revert();
+    }, []);
 
     return (
-        <section id="services" className="py-24" ref={sectionRef}>
-            <div className="container mx-auto px-4">
+        <section id="services" className="relative py-24 overflow-hidden" ref={sectionRef}>
+            <div className="container mx-auto px-4 relative">
+                {/* Scroll-driven cyan wash beam along center spine on desktop */}
+                <div
+                    className="pointer-events-none hidden md:block absolute left-1/2 top-44 bottom-12 w-px -translate-x-1/2 bg-teal-500/10"
+                    aria-hidden="true"
+                >
+                    <div
+                        ref={lineRef}
+                        className="w-full h-full bg-gradient-to-b from-teal-400 via-cyan-300 to-teal-500 shadow-[0_0_16px_rgba(0,224,207,0.6)]"
+                        style={{ transform: 'scaleY(0)' }}
+                    />
+                </div>
                 <motion.div
                     className="text-center mb-20"
-                    initial={{ opacity: 0, y: -20 }}
+                    initial={{ opacity: 1, y: 0 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5 }}
